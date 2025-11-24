@@ -14,9 +14,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-MODEL_DIR = Path("src/models")
-vectorizer = joblib.load(MODEL_DIR / "tfidf_vectorizer.joblib")
-model = joblib.load(MODEL_DIR / "sentiment_model.joblib")
+
+vectorizer = joblib.load("tfidf_vectorizer.joblib")
+model = joblib.load("sentiment_model.joblib")
 
 @app.get("/")
 async def root():
