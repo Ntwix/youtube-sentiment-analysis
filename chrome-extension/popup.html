@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1>YouTube Sentiment Analysis</h1>
+    
+    <div class="api-config">
+      <label>API URL:</label>
+      <input type="text" id="apiUrl" value="http://localhost:8000" placeholder="http://localhost:8000">
+    </div>
+    
+    <button id="analyzeBtn" class="btn-primary">Analyser les commentaires</button>
+    
+    <div id="loading" class="loading" style="display: none;">
+      <p>Analyse en cours...</p>
+    </div>
+    
+    <div id="error" class="error" style="display: none;"></div>
+    
+    <div id="results" style="display: none;">
+      <div class="stats">
+        <h3>Statistiques globales</h3>
+        <div class="stat-cards">
+          <div class="stat-card positive">
+            <div class="stat-label">Positif</div>
+            <div class="stat-value" id="positiveCount">0</div>
+            <div class="stat-percent" id="positivePercent">0%</div>
+          </div>
+          <div class="stat-card neutral">
+            <div class="stat-label">Neutre</div>
+            <div class="stat-value" id="neutralCount">0</div>
+            <div class="stat-percent" id="neutralPercent">0%</div>
+          </div>
+          <div class="stat-card negative">
+            <div class="stat-label">Négatif</div>
+            <div class="stat-value" id="negativeCount">0</div>
+            <div class="stat-percent" id="negativePercent">0%</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">Tous</button>
+        <button class="filter-btn" data-filter="positive">Positif</button>
+        <button class="filter-btn" data-filter="neutral">Neutre</button>
+        <button class="filter-btn" data-filter="negative">Négatif</button>
+      </div>
+      
+      <div id="commentsList" class="comments-list"></div>
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
